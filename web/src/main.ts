@@ -1,3 +1,4 @@
+import { startAnalytics } from "./analytics";
 import "@fontsource/archivo/400.css";
 import "@fontsource/archivo/500.css";
 import "@fontsource/archivo/600.css";
@@ -37,6 +38,7 @@ type BoardMode =
   | { kind: "tutorial"; param: string | null };
 
 async function main() {
+  if (import.meta.env.PROD) startAnalytics();
   const params = new URLSearchParams(location.search);
   if (params.has("practice")) return startBoard({ kind: "practice", param: params.get("practice") });
   if (params.has("sandbox")) return startBoard({ kind: "sandbox", param: params.get("sandbox") });
