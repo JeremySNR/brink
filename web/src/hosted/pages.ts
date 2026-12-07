@@ -94,8 +94,9 @@ function page(title: string, cls = ""): HTMLElement {
   document.title = title ? `${title} · Brink` : "Brink";
   document.body.classList.add("pages-mode");
   root.hidden = false;
-  root.replaceChildren();
-  const top = html("header", { class: "topbar page-top" }, root);
+  const content = document.getElementById("page-content")!;
+  content.replaceChildren();
+  const top = html("header", { class: "topbar page-top" }, content);
   const brand = html("a", { class: "brand", href: "#/" }, top);
   const logo = html("span", { class: "logotype", "aria-label": "Brink" }, brand);
   html("span", { class: "logo-box" }, logo, "B");
@@ -112,7 +113,7 @@ function page(title: string, cls = ""): HTMLElement {
   } else if (configured() && !location.hash.startsWith("#/signin")) {
     html("a", { class: "nav-link", href: "#/signin" }, nav, "Sign in");
   }
-  const main = html("main", { class: `sheet-page ${cls}`.trim() }, root);
+  const main = html("main", { class: `sheet-page ${cls}`.trim() }, content);
   root.scrollTop = 0;
   return main;
 }
